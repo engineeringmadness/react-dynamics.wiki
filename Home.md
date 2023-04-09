@@ -1,6 +1,6 @@
 # Welcome to the react-dynamics wiki!
 
-Welcome to Dynamics, A simple way for collection Component level usage metrics and errors for a React application. The implementation is inspired by AppDynamics agent which does something similar for java applications.
+Welcome to Dynamics, A simple way for capturing Component level usage metrics and errors for a React application. The implementation is inspired by AppDynamics agent which does something similar for java applications.
 
 **Key Terminologies**
 
