@@ -25,4 +25,5 @@ Events that are supported by Dynamics -
 2. DynamicEvents.UNMOUNT
 3. DynamicEvents.MOUSECLICK
 4. DynamicEvents.MOUSEOVER
-5. DynamicEvents.ERROR:
+5. DynamicEvents.ERROR
+6. DynamicEvents.REDUX_ACTION
