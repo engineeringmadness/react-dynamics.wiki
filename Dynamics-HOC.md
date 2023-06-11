@@ -14,6 +14,25 @@ const Sample1 =  () => {
 export default withDynamics(Sample1, 'sample1');
 ```
 
+## Custom Hook
+
+An alternative to using the HOC you can also simply plug into the telemetry system by using the custom hook. If you wish to capture click and hover events then the ref needs to be assigned to a `<div>` element rendered by the component
+
+```js
+const Sample1 =  () => {
+    // component logic
+    const ref = useDynamics('sample1');
+    ...
+    return (
+        <div ref={ref}>
+        ...
+        </div>
+    )
+}
+
+export default Sample1;
+```
+
 ## Boundary
 
 The Dynamics HOC underneath it uses an Error boundary component for capturing Errors occuring inside your components. It also captures entire stack trace along side the timestamps.
