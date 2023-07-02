@@ -2,7 +2,61 @@
 
 Welcome to Dynamics, A simple way for capturing Component level usage metrics and errors for a React application. The implementation is inspired by AppDynamics agent which does something similar for java applications.
 
-**Key Terminologies**
+
+## How to install it
+
+Install the agent library
+> npm i react-dynamics-agent
+
+## How to use it
+1. Use included HOC to wrap the components for which you would like to collect metrics.
+
+```js
+const Sample1 =  () => {
+    return (
+      ...
+    )
+}
+
+export default withDynamics(Sample1, 'sample1');
+```
+
+
+2. Alternatively use the hook provided which brings the metric collection functionality with it
+
+```js
+const Sample1 =  () => {
+
+    const ref = useDynamics('sample1');
+    ...
+    return (
+        <div ref={ref}>
+        ...
+        </div>
+    )
+}
+
+export default Sample1;
+
+```
+
+3. Include Service Worker into your application's public folder. The worker is responsible for dispatching the telemetry to your back end.
+
+> public/dynamicsWorker.js 
+
+4. Configure the application to use ReactDynamics by calling below method in application's index file.
+    
+```js
+configureAnalytics({
+    applicationName: 'SampleApplication1',
+    captureEvents: [DynamicEvents.MOUNT, DynamicEvents.ERROR],
+    captureAnonymizedId: true,
+    apiUrl: 'https://google/com',
+    devConsole: true
+});
+```
+
+## Key Terminologies
 
 **Dynamics HOC** - As the name suggests the higher order component is one of the key pieces in the capture of telemetry from components. It wraps around your component and hooks into the lifecycle methods as well as event handlers to capture various events into the Dynamics system.
 
@@ -14,4 +68,5 @@ Welcome to Dynamics, A simple way for capturing Component level usage metrics an
 
 **Service Worker** - A service worker is a script that runs independently in the browser background. On the user side, it can intercept its network requests and decide what to load. We use the service worker to dispatch the telemetry stored in Chrome to your choice of destination.
 
-![Emerald](https://user-images.githubusercontent.com/15171039/230698828-801ba4e8-f1d3-4bba-ab47-6ef103f3d83b.png)
+![image](https://github.com/compscikaran/react-dynamics/assets/15171039/1fdd386b-564c-46d1-9f58-654cf0ae83b2)
+
