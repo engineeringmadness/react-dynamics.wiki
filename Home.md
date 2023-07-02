@@ -68,5 +68,4 @@ configureAnalytics({
 
 **Service Worker** - A service worker is a script that runs independently in the browser background. On the user side, it can intercept its network requests and decide what to load. We use the service worker to dispatch the telemetry stored in Chrome to your choice of destination.
 
-![image](https://github.com/compscikaran/react-dynamics/assets/15171039/1fdd386b-564c-46d1-9f58-654cf0ae83b2)
-
+![image](https://github.com/compscikaran/react-dynamics/assets/15171039/78044ef9-db3e-4356-a954-c295c2811b4a)
